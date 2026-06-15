@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agro Verde 2029</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#eef7ee;
+}
+
+header{
+    background:#2d6a4f;
+    color:white;
+    text-align:center;
+    padding:40px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    padding:30px;
+}
+
+.box{
+    background:white;
+    padding:20px;
+    margin:20px 0;
+    border-radius:15px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+h2{
+    color:#2d6a4f;
+}
+
+.progress{
+    width:100%;
+    background:#ddd;
+    border-radius:20px;
+    overflow:hidden;
+    height:30px;
+}
+
+.progress-bar{
+    width:0%;
+    height:100%;
+    background:#52b788;
+    transition:0.5s;
+}
+
+button{
+    background:#2d6a4f;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#1b4332;
+}
+
+#dica{
+    font-size:18px;
+    margin-top:15px;
+    color:#1b4332;
+    font-weight:bold;
+}
+
+footer{
+    text-align:center;
+    background:#2d6a4f;
+    color:white;
+    padding:20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>🌱 Agro Verde 2029</h1>
+    <p>Produção agrícola com responsabilidade ambiental</p>
+</header>
+
+<div class="container">
+
+    <div class="box">
+        <h2>Meta de Sustentabilidade</h2>
+        <p>Conclua ações sustentáveis e acompanhe seu progresso.</p>
+
+        <div class="progress">
+            <div class="progress-bar" id="barra"></div>
+        </div>
+
+        <p id="porcentagem">0%</p>
+
+        <button onclick="avancar()">Adicionar Ação Sustentável</button>
+    </div>
+
+    <div class="box">
+        <h2>💡 Dica Sustentável</h2>
+        <p id="dica">Clique no botão para receber uma dica.</p>
+
+        <button onclick="gerarDica()">Nova Dica</button>
+    </div>
+
+    <div class="box">
+        <h2>🌎 Objetivos</h2>
+        <ul>
+            <li>Reduzir desperdício de água</li>
+            <li>Preservar áreas verdes</li>
+            <li>Utilizar energia renovável</li>
+            <li>Melhorar a qualidade do solo</li>
+            <li>Produzir alimentos de forma sustentável</li>
+        </ul>
+    </div>
+
+</div>
+
+<footer>
+    Agro Verde 2029 © Todos os direitos reservados
+</footer>
+
+<script>
+let progresso = 0;
+
+function avancar(){
+    if(progresso < 100){
+        progresso += 20;
+    }
+
+    document.getElementById("barra").style.width = progresso + "%";
+    document.getElementById("porcentagem").innerText = progresso + "%";
+
+    if(progresso === 100){
+        alert("Parabéns! Sua fazenda atingiu a meta sustentável.");
+    }
+}
+
+function gerarDica(){
+    const dicas = [
+        "💧 Utilize irrigação por gotejamento.",
+        "🌳 Preserve matas ciliares próximas aos rios.",
+        "☀️ Invista em energia solar.",
+        "🚜 Faça agricultura de precisão.",
+        "♻️ Reutilize resíduos orgânicos como adubo.",
+        "🐝 Proteja polinizadores e a biodiversidade."
+    ];
+
+    let sorteio = Math.floor(Math.random() * dicas.length);
+
+    document.getElementById("dica").innerText = dicas[sorteio];
+}
+</script>
+
+</body>
+</html>
